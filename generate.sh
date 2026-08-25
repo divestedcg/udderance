@@ -32,16 +32,13 @@ for page in "${staticPages[@]}"
 do
 	asmpage "$page" > "output/pages/$page.html" &
 done;
-wait;
 
-#wait;
-#gzip --keep --best --suffix .pgz output/pages/*.html output/assets/css/*.css output/assets/js/*.js &
-#brotli --keep --best output/pages/*.html output/assets/css/*.css output/assets/js/*.js &
-#zstdmt --keep -19 output/pages/*.html output/assets/css/*.css output/assets/js/*.js &
-
-ln -sf pages/home.html output/index.html;
-ln -sf ../assets/sherpa-onnx/sherpa-onnx-wasm-main-tts.data output/pages/sherpa-onnx-wasm-main-tts.data; #TODO remove this hack
+ln -sf ../assets/sherpa-onnx/sherpa-onnx-wasm-main-tts.data output/pages/sherpa-onnx-wasm-main-tts.data & #TODO remove this hack
 
 #TODO check this against the available boards and strip out unused phrases
-cat translations/language_map_*.js > output/assets/js/aac_language_map_merged.js;
-cat boards/*.js > output/assets/js/aac_boards.js;
+cat translations/language_map_*.js > output/assets/js/aac_language_map_merged.js &
+cat boards/*.js > output/assets/js/aac_boards.js &
+
+ln -sf pages/home.html output/index.html &
+
+wait;
