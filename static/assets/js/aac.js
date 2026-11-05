@@ -88,9 +88,6 @@ function speakFreeformPrevious() {
 function speakText(text) {
 	text = text.trim();
 	if (text.length == 0) return;
-	if (text.includes("><br>")) {
-		text = text.split("><br>")[1].trim();
-	}
 	const previousLog = document.getElementById('textLog').value;
 	document.getElementById('textLog').value = new Date().toLocaleTimeString() + " - " + text + "\n" + previousLog;
 	adjustHeight(document.getElementById('textLog'));
@@ -409,7 +406,7 @@ function generatePhraseButtons(phrases, hasPictures, useDialog, category) {
 					buttonImage = "<img loading=\"lazy\" style=\"max-width: 48px\" src=\"/assets/mulberry-symbols/" + picture + "\"><br>";
 				}
 			}
-			output += "<button onclick=\"speakText(this.innerHTML)\" class=\"small\">" + buttonImage + getTranslatedText(word) + "</button>";
+			output += "<button onclick=\"speakText(this.textContent)\" class=\"small\">" + buttonImage + getTranslatedText(word) + "</button>";
 		}
 	}
 	return output;
