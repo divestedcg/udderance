@@ -7,7 +7,7 @@ rm output-android/pages/sherpa-onnx-wasm-main-tts.data;
 #remove unnecessary
 rm output-android/index.html;
 rm output-android/assets/aac.json;
-rm output-android/assets/js/aac_pictogram_map-todo.js;
+rm output-android/robots.txt;
 rm output-android/pages/home.html;
 rm output-android/pages/privacy_policy.html;
 rm output-android/pages/terms_of_service.html;
