@@ -467,7 +467,7 @@ function initLanguages() {
 }
 
 function loadLastBoard() {
-	let boardPreset = localStorage.getItem('boardPreset') || "Default (CC0) 🌐";
+	let boardPreset = localStorage.getItem('boardPreset') || "Default (CC0)";
 	for(let i = 0; i < boardPresets.length; i++) {
 		if (boardPresets[i][0] === boardPreset) {
 			loadPhrases(boardPresets[i]);
@@ -549,8 +549,8 @@ document.addEventListener("DOMContentLoaded", function(event){
 
 	loadBoardPresets();
 	loadPictogramSettings();
-	initLanguages();
-	loadLastLanguage();
+	//initLanguages();
+	//loadLastLanguage();
 	loadLastBoard();
 
 	if (window['speechSynthesis'] === undefined /* || numVoicesAdded === 0 */) {

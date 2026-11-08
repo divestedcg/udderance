@@ -1,5 +1,5 @@
 //https://github.com/cboard-org/cboard/blob/2824ecf9f7749a5fe55a5af39dce66b2675663ac/src/api/boards.json
-const phrasesCboardClassicEn = ["Classic Home by Cboard (GPL-3.0) 🌐🖼️"];
+const phrasesCboardClassicEn = ["Classic Home by Cboard (GPL-3.0) 🖼️"];
 phrasesCboardClassicEn.push(["Common", "yes", "no", "hello", "goodbye", "good", "bad", "I can't speak", "thank you", "please"]);
 phrasesCboardClassicEn.push(["Time", "time", "now", "yesterday", "today", "tomorrow", "morning", "afternoon", "night", "day", "this week", "weekend", "next week", "this month", "next month", "last month", "one hour", "minute", "second"]);
 phrasesCboardClassicEn.push(["Food", "I'm hungry", "I want", "and", "I dislike", "[SEP]", "soup", "vegetables", "fruit", "pizza", "bread", "boiled egg", "fried egg", "croissant", "cereal", "porridge", "pancakes", "pasta", "poultry", "beef", "fish", "spaghetti bolognaise", "hamburger", "hot dog", "pie", "pepper mill", "salt", "tomato sauce", "vinegar", "sandwich", "bagel", "toast", "cheese", "noodles", "chips"]);
