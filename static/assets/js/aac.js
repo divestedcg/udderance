@@ -194,6 +194,9 @@ function speakTextReal(textReal) {
 		source.connect(audioCtx.destination);
 		source.start();
 	} else {
+		if (isSafari) {
+			navigator.audioSession.type = "transient-solo";
+		}
 		const utterance = new SpeechSynthesisUtterance(textReal);
 		if (document.getElementById('voice').value != "default") {
 			utterance.voice = speechSynthesis.getVoices().filter(function(voice) { return voice.name == document.getElementById('voice').value; })[0];

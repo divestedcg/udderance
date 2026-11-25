@@ -26,7 +26,7 @@ else
        alias asmpage='php assemble_pages.php';
 fi;
 
-declare -a staticPages=("home" "privacy_policy"  "terms_of_service" "aac");
+declare -a staticPages=("home" "privacy_policy" "terms_of_service" "aac");
 
 for page in "${staticPages[@]}"
 do
@@ -34,6 +34,7 @@ do
 done;
 
 ln -sf ../assets/sherpa-onnx/sherpa-onnx-wasm-main-tts.data output/pages/sherpa-onnx-wasm-main-tts.data & #TODO remove this hack
+ln -sf ./images/favicon.png output/apple-touch-icon.png &
 
 cat boards/*.js > output/assets/js/aac_boards.js &
 
