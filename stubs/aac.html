@@ -1,5 +1,5 @@
-				<div class="card fluid" id="install" data-pagefind-ignore="all">
-					<h2 class="h2o">How to install</h2>
+				<div class="card" id="install">
+					<h2>How to install</h2>
 					<p>You can "install" this page as a PWA and it will display a simplified version:</p>
 					<ul>
 						<li>Firefox on Android: Menu button > Add app to Home screen > Add to home screen</li>
@@ -9,13 +9,13 @@
 						<li>Safari Note #2: To access all system voices you must reduce privacy protections: Menu button > Privacy & Security > Reduce Other Privacy Protections</li>
 					</ul>
 				</div>
-				<div class="card fluid" id="aac" data-pagefind-ignore="all">
-					<h2 class="h2o" id="aac_title">AAC</h2>
+				<div class="card" id="aac">
+					<h2 id="aac_title">AAC</h2>
 					<p id="errorField"></p>
 					<p id="warningCloud" hidden>WARNING: Your TTS provider includes cloud based voices, it may not be private!</p>
 					<noscript><p>ERROR: JavaScript is required!</p></noscript>
 					<div class="section" id="freeform">
-						<h3 class="h3o">Freeform Input</h3>
+						<h3>Freeform Input</h3>
 						<input type="text" id="textInputFreeform" style="width: 100%;" placeholder="Type something..." enterkeyhint="go"><br>
 						<textarea id="textInputFreeformPrevious" aria-hidden="true" hidden></textarea><br>
 						<div class="centero">
@@ -29,17 +29,22 @@
 						</div>
 					</div>
 					<div class="section" id="phrases">
-						<h3 class="h3o">Phrases</h3>
+						<h3>Phrases</h3>
 						<div id="phrasesInner"></div>
 					</div>
-					<div class="section" id="log">
-						<h3 class="h3o">Log</h3>
+					<div class="section" id="log" hidden>
+					<details>
+						<summary>Log</summary>
+						<span>
 						<button onclick="copyLogToClipboard()">Copy log to clipboard</button>
 						<button onclick="clearLog()">Clear log</button>
 						<textarea id="textLog" rows="4" style="width: 100%;resize: none;" placeholder="History will appear here..." disabled></textarea><br>
+						</span>
+					</details>
 					</div>
 					<div class="section" id="options">
-						<h3 class="h3o">Options</h3>
+					<details>
+						<summary>Options</summary>
 						<label for="boardPreset">Board Preset: </label>
 						<select name="boardPreset" id="boardPreset" onchange="updateBoardPreset(this.selectedIndex)"></select>
 						<br>
@@ -79,6 +84,8 @@
 							<label for="sherpaSpeed">Sherpa Speed: </label>
 							<input type="number" name="sherpaSpeed" id="sherpaSpeed" min="0.4" max="3.5" step="0.1" value="1.0">
 						</div>
+						</span>
+					</details>
 					</div>
 				</div>
 				<script src="/assets/js/aac_boards.js" type="text/javascript"></script>

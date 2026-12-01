@@ -1,3 +1,4 @@
 - ServiceWorker to aggressively cache for more reliable offline use
 - Custom board creation and loading
 - Translations of the website
+- Remove two tab indents from stubs/*.html

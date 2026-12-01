@@ -218,45 +218,6 @@ function loadPhrases(phrases) {
 	} else {
 		loadPhrasesCollapse(phrases);
 	}
-
-	let phraseBlocks = document.getElementsByClassName('phraseCollapse');
-	for(let i = 0; i < phraseBlocks.length; i++) {
-		phraseBlocks[i].onclick =
-			function() {
-				let clickedId = this.id;
-				let parentId = this.parentElement.parentElement.id;
-				let phraseCollapses = document.getElementsByClassName('phraseCollapse');
-				//close other siblings on open
-				for(let x = 0; x < phraseCollapses.length; x++) {
-					if (phraseCollapses[x].id !== clickedId && phraseCollapses[x].parentElement.parentElement.id === parentId) {
-						phraseCollapses[x].checked = false;
-					}
-				}
-				if (this.checked) {
-					this.scrollIntoView();
-				} else {
-					//collapse all children on close
-					for(let x = 0; x < phraseCollapses.length; x++) {
-						if (this.parentElement.parentElement.contains(phraseCollapses[x])) {
-							phraseCollapses[x].checked = false;
-						}
-					}
-				}
-		}
-	}
-
-	let modals = document.getElementsByClassName('modal-close');
-	for(let i = 0; i < modals.length; i++) {
-		modals[i].onclick =
-			function() {
-				//collapse all children on dialog close
-				for(let x = 0; x < phraseBlocks.length; x++) {
-					if (this.parentElement.contains(phraseBlocks[x])) {
-						phraseBlocks[x].checked = false;
-					}
-				}
-		}
-	}
 }
 
 function loadPhrasesCollapse(phrases) {
@@ -273,34 +234,22 @@ function loadPhrasesCollapse(phrases) {
 }
 
 function generateCollapse(name, id, content) {
-	let collapseBlock = document.createElement('div');
-	collapseBlock.className = "collapse";
+	let detailsBlock = document.createElement('details');
+	detailsBlock.style = "background:dimgrey;";
+	detailsBlock.id = "collapse-phrases-" + id;
 
-	let collapseBlockInput = document.createElement('input');
-	collapseBlockInput.type = "checkbox";
-	collapseBlockInput.className = "phraseCollapse";
-	collapseBlockInput.id = "collapse-phrases-" + id;
-	collapseBlockInput.ariaHidden = true;
-	if (id === "common") { //TODO verify this still works
-		collapseBlockInput.checked = true;
-	}
-	collapseBlock.appendChild(collapseBlockInput);
+	let detailsBlockLabel = document.createElement('summary');
+	detailsBlockLabel.innerText = getTranslatedText(name);
+	detailsBlockLabel.style = "background:green;";
+	detailsBlock.appendChild(detailsBlockLabel);
 
-	let collapseBlockLabel = document.createElement('label');
-	collapseBlockLabel.htmlFor = "collapse-phrases-" + id;
-	collapseBlockLabel.ariaHidden = true;
-	collapseBlockLabel.innerText = getTranslatedText(name);
+	let detailsBlockSpan = document.createElement('span');
+	detailsBlockSpan.id = "phraseButtons" + name;
+	detailsBlockSpan.className = "centero";
+	detailsBlockSpan.innerHTML = content;
+	detailsBlock.appendChild(detailsBlockSpan);
 
-	collapseBlock.appendChild(collapseBlockLabel);
-
-	let collapseBlockDiv = document.createElement('div');
-	collapseBlockDiv.style = "max-height:100%;";
-	collapseBlockDiv.id = "phraseButtons" + name;
-	collapseBlockDiv.className = "centero";
-	collapseBlockDiv.innerHTML = content;
-	collapseBlock.appendChild(collapseBlockDiv);
-
-	return collapseBlock;
+	return detailsBlock;
 }
 
 function loadPhrasesDialog(phrases) {
@@ -319,54 +268,36 @@ function loadPhrasesDialog(phrases) {
 			phrasesInner.appendChild(boardDiv);
 		} else {
 			let content = generatePhraseButtons(phrases[i], phrases[0].includes("🖼️"), false, phrases[i][0]);
-			let dialog = generateDialog(name, name.toLowerCase(), content, phrasesInner);
-			phrasesInner.appendChild(dialog);
+			generateDialog(name, name.toLowerCase(), content, phrasesInner);
 		}
 	}
 	document.getElementById("phrases").appendChild(phrasesInner);
 }
 
 function generateDialog(name, id, content, parent) {
-	//TODO handle click off to close
-	//TODO handle escape keypress to close
-	let dialogToggleLabel = document.createElement('label');
-	dialogToggleLabel.htmlFor = "dialog-toggle-" + id;
-	dialogToggleLabel.className = "button inverse";
-	dialogToggleLabel.innerText = getTranslatedText(name);
-	parent.appendChild(dialogToggleLabel);
+	let dialogButton = document.createElement('button');
+	dialogButton.style = "background:light-dark(black, white);color:light-dark(white, black);";
+	dialogButton.innerText = getTranslatedText(name);
+	dialogButton.setAttribute("popovertarget", "dialog-phrases-" + id);
+	parent.appendChild(dialogButton);
 
-	let dialogToggleCheckbox = document.createElement('input');
-	dialogToggleCheckbox.type = "checkbox";
-	dialogToggleCheckbox.className = "modal modalToggle";
-	dialogToggleCheckbox.id = "dialog-toggle-" + id;
-	parent.appendChild(dialogToggleCheckbox);
+	let dialogBlock = document.createElement('dialog');
+	dialogBlock.style = "overflow-y: auto; max-height: 80vh;";
+	dialogBlock.setAttribute("popover", "auto");
+	dialogBlock.id = "dialog-phrases-" + id;
 
-	let dialogBlockInner = document.createElement('div');
-	dialogBlockInner.className = "modal";
-	dialogBlockInner.style = "max-height:100%;";
-
-	let dialogBlockInnerCard = document.createElement('div');
-	dialogBlockInnerCard.className = "card large";
-	dialogBlockInnerCard.style = "max-height:100%;";
-
-	let dialogToggleClose = document.createElement('label');
-	dialogToggleClose.htmlFor = "dialog-toggle-" + id;
-	dialogToggleClose.className = "modal-close";
-	dialogBlockInnerCard.appendChild(dialogToggleClose);
-
-	let dialogBlockHeader = document.createElement('h3');
+	let dialogBlockHeader = document.createElement('button');
+	dialogBlockHeader.style = "background:red;";
 	dialogBlockHeader.innerText = getTranslatedText(name);
-	dialogBlockInnerCard.appendChild(dialogBlockHeader);
+	dialogBlockHeader.setAttribute("popovertarget", "dialog-phrases-" + id);
+	dialogBlock.appendChild(dialogBlockHeader);
 
 	let dialogPhrasesDiv = document.createElement('div');
-	dialogPhrasesDiv.style = "max-height:100%;";
-	dialogPhrasesDiv.id = "phraseButtons" + name;
+	dialogPhrasesDiv.style = "max-height: 80%; max-width: 60vh; object-fit:contain;";
 	dialogPhrasesDiv.className = "centero";
 	dialogPhrasesDiv.innerHTML = content;
-	dialogBlockInnerCard.appendChild(dialogPhrasesDiv);
-
-	dialogBlockInner.appendChild(dialogBlockInnerCard);
-	return dialogBlockInner;
+	dialogBlock.appendChild(dialogPhrasesDiv);
+	parent.appendChild(dialogBlock);
 }
 
 function generatePhraseButtons(phrases, hasPictures, useDialog, category) {
@@ -378,11 +309,11 @@ function generatePhraseButtons(phrases, hasPictures, useDialog, category) {
 			let outputResult = "";
 			let newCategory = category + phrases[x][0];
 			if(useDialog) {
-				outputResult = generateDialog(phrases[x][0], newCategory, generatePhraseButtons(phrases[x], hasPictures, false, newCategory), div);
+				generateDialog(phrases[x][0], newCategory, generatePhraseButtons(phrases[x], hasPictures, false, newCategory), div);
 			} else {
 				outputResult = generateCollapse(phrases[x][0], newCategory, generatePhraseButtons(phrases[x], hasPictures, false, newCategory));
+				div.appendChild(outputResult);
 			}
-			div.appendChild(outputResult);
 			output += div.innerHTML;
 		} else if (phrases[x].startsWith("CAT:")) {
 			output += phrases[x].substring(4) + ": ";
@@ -406,10 +337,10 @@ function generatePhraseButtons(phrases, hasPictures, useDialog, category) {
 							picture = picture.replace(magicColorWord, "a");
 						}
 					}
-					buttonImage = "<img loading=\"lazy\" style=\"max-width: 48px\" src=\"/assets/mulberry-symbols/" + picture + "\"><br>";
+					buttonImage = "<img loading=\"lazy\" class=\"centero\" style=\"max-width: 48px\" src=\"/assets/mulberry-symbols/" + picture + "\"><br>";
 				}
 			}
-			output += "<button onclick=\"speakText(this.textContent)\" class=\"small\">" + buttonImage + getTranslatedText(word) + "</button>";
+			output += "<button onclick=\"speakText(this.textContent)\">" + buttonImage + getTranslatedText(word) + "</button>";
 		}
 	}
 	return output;
@@ -517,19 +448,6 @@ document.addEventListener("DOMContentLoaded", function(event){
 		if (e.key === "Enter" || (e.key === " " && document.getElementById('speakSpace').checked)) {
 			speakFreeform();
 			document.getElementById('textInputFreeform').value = "";
-		}
-	});
-	document.addEventListener("keydown", function (e) {
-		if (e.key === "Escape") {
-			console.log("escape pressed, closing everything!");
-			let phraseBlocks = document.getElementsByClassName('phraseCollapse');
-			for(let i = 0; i < phraseBlocks.length; i++) {
-				phraseBlocks[i].checked = false;
-			}
-			let modalToggles = document.getElementsByClassName('modalToggle');
-			for(let i = 0; i < modalToggles.length; i++) {
-				modalToggles[i].checked = false;
-			}
 		}
 	});
 

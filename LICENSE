@@ -1,10 +1,9 @@
-Copyright (c) 2025 Divested Computing Group
+Copyright (c) 2025-2026 Divested Computing Group
 
 Below are the license mappings for all of the files found in this repository.
 All attempts have been made to ensure accuracy of the corresponding license files.
 If you've found an issue please file an issue or pull request.
 
-assets/css/mini-*.min.css - MIT - v3.0.1 - https://github.com/Chalarangelo/mini.css
 assets/js/aac_pictogram_map*.js - CC0
 assets/mulberry-symbols - CC BY-SA 4.0 - https://github.com/mulberrysymbols/mulberry-symbols
 assets/sherpa-onnx - various
@@ -14,8 +13,6 @@ assets/sherpa-onnx - various
 	LibriTTS-R - CC BY 4.0 - https://www.openslr.org/141
 boards/board_1*.js - various - see file contents
 images/favicon.* - CC0 - https://www.svgrepo.com/svg/144475/ufo-and-cow
-translations/language_map_100-*.js - CC0
-translations/words*.txt - CC0
 [EVERYTHING ELSE] - AGPL-3.0-or-later
 
 Please see the included LICENSE.* files for the corresponding full license texts.
