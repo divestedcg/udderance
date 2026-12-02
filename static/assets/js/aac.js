@@ -235,12 +235,11 @@ function loadPhrasesCollapse(phrases) {
 
 function generateCollapse(name, id, content) {
 	let detailsBlock = document.createElement('details');
-	detailsBlock.style = "background:dimgrey;";
 	detailsBlock.id = "collapse-phrases-" + id;
 
 	let detailsBlockLabel = document.createElement('summary');
 	detailsBlockLabel.innerText = getTranslatedText(name);
-	detailsBlockLabel.style = "background:green;";
+	detailsBlockLabel.style = "background:light-dark(black, white);color:light-dark(white, black);";
 	detailsBlock.appendChild(detailsBlockLabel);
 
 	let detailsBlockSpan = document.createElement('span');
