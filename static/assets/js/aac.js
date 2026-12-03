@@ -239,7 +239,7 @@ function generateCollapse(name, id, content) {
 
 	let detailsBlockLabel = document.createElement('summary');
 	detailsBlockLabel.innerText = getTranslatedText(name);
-	detailsBlockLabel.style = "background:light-dark(black, white);color:light-dark(white, black);";
+	detailsBlockLabel.className = "invert";
 	detailsBlock.appendChild(detailsBlockLabel);
 
 	let detailsBlockSpan = document.createElement('span');
@@ -275,7 +275,7 @@ function loadPhrasesDialog(phrases) {
 
 function generateDialog(name, id, content, parent) {
 	let dialogButton = document.createElement('button');
-	dialogButton.style = "background:light-dark(black, white);color:light-dark(white, black);";
+	dialogButton.className = "invert";
 	dialogButton.innerText = getTranslatedText(name);
 	dialogButton.setAttribute("popovertarget", "dialog-phrases-" + id);
 	parent.appendChild(dialogButton);
